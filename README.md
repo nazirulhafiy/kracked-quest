@@ -34,6 +34,10 @@ Environment variables: none required for play or Pages hosting.
 
 Pull requests run **docs-check** on design/behaviour paths; see [docs/ci-docs-check.md](docs/ci-docs-check.md). Agent instructions: [AGENTS.md](AGENTS.md).
 
+## Analytics
+
+GA4 id, Cloudflare Web Analytics token, host, and the `kracked_internal` cookie live in `data/analytics.json`. One `data-kracked-analytics-loader` script is committed into `index.html` (no build step). Trackers run only on `polah.app` / `www.polah.app`. Open the live site with `?internal=1` for agent/QA visits (see `AGENTS.md`). CI runs `python3 scripts/check_analytics_dist.py` on pull requests. Measurement id `G-B3BZXWWDH9` is unchanged. The CF token is the same polah.app site token used on `/`, `/sifir/`, and `/balls/`. Details: [docs/design.md](docs/design.md) under “Analytics”.
+
 ## Controls
 
 | Action | Keys |

@@ -1,0 +1,20 @@
+# HTML check for pull requests. Does not deploy Pages.
+# This repo has no build step: the check validates committed index.html
+# against data/analytics.json.
+name: Analytics dist check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analytics-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check analytics HTML against registry
+        run: python3 scripts/check_analytics_dist.py

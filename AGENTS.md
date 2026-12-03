@@ -28,10 +28,18 @@ If docs and code disagree, fix the docs to match the code (or update both in the
 
 Keep the game in one HTML file unless the maintainer asks to split it.
 
+## Analytics (internal traffic)
+
+When agents, QA, or screenshot checks open the **live** site ([https://polah.app/kracked/](https://polah.app/kracked/)), append `?internal=1` (for example `https://polah.app/kracked/?internal=1`). That sets the registry cookie from `data/analytics.json` (`kracked_internal`, ~1 year) so GA4 receives `traffic_type: 'internal'` and this page’s loader does not add the Cloudflare beacon.
+
+Use `?internal=0` to clear it. Both trackers load only on `polah.app` / `www.polah.app` — never on localhost or the GitHub Pages origin. Details: [docs/design.md](docs/design.md) (Analytics).
+
 ## Commands
 
 ```bash
 python3 -m http.server 8000   # local preview at http://localhost:8000/
+python3 scripts/check_analytics_dist.py   # also runs in CI
+python3 -m unittest discover -s tests -v
 ```
 
 Run the docs check locally (after `fetch-depth` history is available):
@@ -42,6 +50,7 @@ BASE_SHA=<base> HEAD_SHA=<head> python3 scripts/docs_check_pr.py
 
 ## Notes
 
-- Public entry: [https://polah.app/kracked-quest/](https://polah.app/kracked-quest/) (Cloudflare); the game may redirect to `/kracked/` on that host — see `index.html` and README.
+- Public entry: [https://polah.app/kracked-quest/](https://polah.app/kracked-quest/) (Cloudflare); the game redirects that path to `/kracked/` on that host — see `index.html` and README.
 - Touch controls must keep working on mobile when changing input UI.
 - No environment variables are required for local play or GitHub Pages deploy.
+- Do not invent a Pages `workflow_dispatch` here; push to `main` is the release.
