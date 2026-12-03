@@ -19,9 +19,15 @@ WATCH_PATTERNS = (
     "*.jsx",
     "scripts/build.*",
     "scripts/*build*",
+    "scripts/analytics_registry.py",
+    "scripts/analytics_loader.py",
+    "scripts/check_analytics_dist.py",
+    "scripts/docs_check_pr.py",
+    "data/analytics.json",
     "vite.config.*",
     "wrangler.toml",
     "package.json",
+    ".github/workflows/analytics-dist.yml",
 )
 
 FAIL_MESSAGE = (
